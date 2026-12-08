@@ -14,3 +14,9 @@ venv/
 
 # Logs
 *.log
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+frontend/dist/
+

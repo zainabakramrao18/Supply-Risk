@@ -1,0 +1,799 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. DESIGN SYSTEM
+========================================= */
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #14283F;
+  background: #F5F7F7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --navy: #14283F;
+  --navy-light: #203B55;
+  --teal: #5B938B;
+  --teal-dark: #467B72;
+  --gold: #C6A15B;
+  --background: #F5F7F7;
+  --white: #FFFFFF;
+  --text-muted: #82909B;
+  --border: #E9EEEF;
+  --shadow: 0 12px 28px rgba(20, 40, 63, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--background);
+}
+
+button {
+  font: inherit;
+}
+
+/* =========================================
+   2. MAIN APPLICATION
+========================================= */
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.main-content {
+  margin-left: 250px;
+  min-height: 100vh;
+  transition: margin 0.3s ease;
+}
+
+.page-content {
+  max-width: 1500px;
+  margin: auto;
+  padding: 38px 42px;
+}
+
+/* =========================================
+   3. SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: var(--navy);
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  margin-bottom: 65px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--teal);
+  display: grid;
+  place-items: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.brand h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.brand span {
+  font-size: 9px;
+  color: #A8B9C8;
+  letter-spacing: 1.7px;
+}
+
+.nav-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #8FA3B5;
+  padding: 0 10px;
+  margin-bottom: 15px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  color: #C1CDD7;
+  padding: 13px 12px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+.nav-item:hover {
+  background: var(--navy-light);
+  color: white;
+  transform: translateX(2px);
+}
+
+.nav-item.active {
+  background: #29485C;
+  color: white;
+  box-shadow: inset 3px 0 var(--teal);
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 18px;
+  color: #8EB6AC;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 15px 10px;
+  border-top: 1px solid #31465B;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px #29485C;
+  flex-shrink: 0;
+}
+
+.sidebar-bottom strong,
+.sidebar-bottom span {
+  display: block;
+}
+
+.sidebar-bottom strong {
+  font-size: 11px;
+}
+
+.sidebar-bottom span {
+  font-size: 10px;
+  color: #9AABBA;
+  margin-top: 4px;
+}
+
+/* =========================================
+   4. TOP NAVIGATION BAR
+========================================= */
+
+.topbar {
+  height: 76px;
+  padding: 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #E8ECEE;
+}
+
+.breadcrumb {
+  color: #94A1AC;
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  margin-right: 10px;
+}
+
+.topbar strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.prototype-tag {
+  color: #98783E;
+  background: #F8F2E6;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.profile {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #E5EFED;
+  color: #376D65;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   5. WELCOME SECTION
+========================================= */
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 43px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.welcome-section h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 32px;
+  letter-spacing: -1.2px;
+  margin: 10px 0 7px;
+  font-weight: 700;
+}
+
+.welcome-section p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.route-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px 22px;
+  min-width: 240px;
+  transition: box-shadow 0.25s ease;
+}
+
+.route-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.route-card span,
+.route-card strong,
+.route-card small {
+  display: block;
+}
+
+.route-card span {
+  color: #93A0A9;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  margin-bottom: 9px;
+}
+
+.route-card strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px;
+}
+
+.route-card strong span {
+  display: inline;
+  color: var(--teal);
+  font-size: 17px;
+  margin: 0 5px;
+}
+
+.route-card small {
+  color: #8996A0;
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+/* =========================================
+   6. SECTION HEADINGS
+========================================= */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.section-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  color: #8A969F;
+  font-size: 11px;
+  margin: 0;
+}
+
+.lower-heading {
+  margin-top: 42px;
+}
+
+.data-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--teal-dark);
+  background: #E7F0ED;
+  padding: 8px 11px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   7. KPI METRIC CARDS
+========================================= */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.metric-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.metric-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.metric-top > span {
+  font-size: 11px;
+  color: #788691;
+}
+
+.metric-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #EDF4F2;
+  color: #52877F;
+  font-size: 17px;
+}
+
+.metric-value {
+  font-family: 'Manrope', sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-top: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-value small {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8A969F;
+  margin-left: 5px;
+  letter-spacing: 0;
+}
+
+.metric-card p {
+  font-size: 10px;
+  color: #98A3AB;
+  margin: 8px 0 0;
+}
+
+/* =========================================
+   8. MODEL OVERVIEW CARDS
+========================================= */
+
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.model-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.model-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.model-number {
+  font-family: 'Manrope', sans-serif;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.model-card h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  margin: 15px 0 9px;
+}
+
+.model-card p {
+  color: #84919B;
+  font-size: 11px;
+  line-height: 1.8;
+  min-height: 58px;
+}
+
+.model-status {
+  display: inline-block;
+  color: #4D8279;
+  background: #EAF2EF;
+  padding: 7px 9px;
+  border-radius: 5px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-top: 8px;
+}
+
+/* =========================================
+   9. MODEL DISCLAIMER
+========================================= */
+
+.disclaimer {
+  margin-top: 24px;
+  padding: 15px 18px;
+  background: #F0F2EF;
+  border-left: 3px solid var(--gold);
+  border-radius: 5px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.disclaimer strong {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.disclaimer span {
+  color: #7E8B94;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   10. RISK ANALYTICS CHARTS
+========================================= */
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.chart-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 15px;
+  min-width: 0;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chart-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(20, 40, 63, 0.06);
+}
+
+.chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 5px;
+}
+
+.chart-heading h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.chart-heading p {
+  color: #8A969F;
+  font-size: 10px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.chart-label {
+  color: var(--teal-dark);
+  background: #EAF2EF;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.chart-empty {
+  height: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.empty-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #EAF2EF;
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.chart-empty strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  color: var(--navy);
+}
+
+.chart-empty p {
+  max-width: 230px;
+  color: #8A969F;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   11. UNDER DEVELOPMENT PAGES
+========================================= */
+
+.coming-soon {
+  margin-top: 45px;
+  min-height: 300px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px;
+}
+
+.coming-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #EAF2EF;
+  color: var(--teal);
+  font-size: 22px;
+}
+
+.coming-soon h2 {
+  font-family: 'Manrope', sans-serif;
+  margin: 18px 0 8px;
+}
+
+.coming-soon p {
+  max-width: 430px;
+  color: #87949E;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.coming-soon > span {
+  margin-top: 12px;
+  color: #98783E;
+  background: #F8F2E6;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   12. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-content {
+    padding: 32px 28px;
+  }
+}
+
+/* =========================================
+   13. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 65px;
+    padding: 20px 8px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0;
+    margin-bottom: 45px;
+  }
+
+  .brand > div:last-child,
+  .nav-label {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 13px 5px;
+    font-size: 0;
+  }
+
+  .nav-item:not(.active) {
+    font-size: 0;
+  }
+
+  .nav-icon {
+    font-size: 18px;
+  }
+
+  .sidebar-bottom {
+    justify-content: center;
+  }
+
+  .sidebar-bottom > div:last-child {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 65px;
+  }
+
+  .topbar {
+    padding: 0 17px;
+  }
+
+  .page-content {
+    padding: 28px 17px;
+  }
+
+  .welcome-section {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .welcome-section h1 {
+    font-size: 27px;
+  }
+
+  .route-card {
+    width: 100%;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .disclaimer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .chart-heading {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   14. ACCESSIBILITY & MOTION
+========================================= */
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

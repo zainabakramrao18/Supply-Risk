@@ -7,6 +7,7 @@ import QualityPage from './QualityPage'
 import FinancialPage from './FinancialPage'
 import SimulationPage from './SimulationPage'
 import DataInsightsPage from './DataInsightsPage'
+import ShipmentManagementPage from './ShipmentManagementPage'
 import './App.css'
 
 const API_URL = 'http://127.0.0.1:8000/api/dashboard-data'
@@ -18,6 +19,7 @@ const navigation = [
   { name: 'Financial Risk', icon: '৳' },
   { name: 'Simulation Lab', icon: '⌘' },
   { name: 'Data Insights', icon: '▤' },
+  { name: 'Shipment Management', icon: '🚚' },
 ]
 
 function formatNumber(value, decimals = 2) {
@@ -295,6 +297,8 @@ function App() {
             <SimulationPage />
           ) : activePage === 'Data Insights' ? (
             <DataInsightsPage />
+          ) : activePage === 'Shipment Management' ? (
+            <ShipmentManagementPage />
           ) : null}
         </section>
       </main>

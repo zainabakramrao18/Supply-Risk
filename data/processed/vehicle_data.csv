@@ -1,0 +1,6 @@
+"vehicle_type","capacity_kg","fuel_efficiency_km_per_litre","freight_rate_pkr_per_km","fixed_trip_cost_pkr","refrigeration_available","data_status"
+"Small pickup","","","","","No","Awaiting verification"
+"Light commercial truck","","","","","No","Awaiting verification"
+"Medium truck","","","","","No","Awaiting verification"
+"Heavy truck","","","","","No","Awaiting verification"
+"Refrigerated truck","","","","","Yes","Awaiting verification"

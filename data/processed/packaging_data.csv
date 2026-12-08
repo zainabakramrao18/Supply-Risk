@@ -1,0 +1,6 @@
+"packaging_id","packaging_type","compatible_commodities","protection_type","cost_pkr","capacity","capacity_unit","reusable","data_status"
+"P001","Protective egg trays","Eggs","Breakage protection","","","","No","Awaiting verification"
+"P002","Sealed food-grade containers","Milk;Ghee (artificial)","Leakage and contamination protection","","","","Yes","Awaiting verification"
+"P003","Leak-resistant bottles or drums","Oil (cooking)","Leakage protection","","","","Yes","Awaiting verification"
+"P004","Moisture-resistant sacks","Beans(mash);Lentils (gram);Lentils (masur);Lentils (moong);Rice (basmati, broken);Rice (coarse)","Moisture and handling protection","","","","No","Awaiting verification"
+"P005","Moisture-resistant bags","Salt;Sugar","Moisture protection","","","","No","Awaiting verification"

@@ -1,12 +1,12 @@
-
+﻿
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Plot from 'react-plotly.js'
 
-const API_URL = 'http://127.0.0.1:8000/api/dashboard-data'
+const API_URL = '/api/dashboard-data'
 
 function formatNumber(value, decimals = 2) {
-  if (value === undefined || value === null) return '—'
+  if (value === undefined || value === null) return 'â€”'
 
   return Number(value).toLocaleString('en-US', {
     minimumFractionDigits: decimals,
@@ -233,7 +233,7 @@ export default function FinancialPage() {
             in approximately 95% of simulated scenarios.
           </p>
           <div className="model-number">
-            VaR₀.₉₅ = Quantile₀.₉₅(L)
+            VaRâ‚€.â‚‰â‚… = Quantileâ‚€.â‚‰â‚…(L)
           </div>
           <div className="metric-value">
             PKR {formatNumber(var95, 0)}
@@ -247,7 +247,7 @@ export default function FinancialPage() {
             at or beyond the 95% VaR threshold.
           </p>
           <div className="model-number">
-            ES₀.₉₅ = E[L | L ≥ VaR₀.₉₅]
+            ESâ‚€.â‚‰â‚… = E[L | L â‰¥ VaRâ‚€.â‚‰â‚…]
           </div>
           <div className="metric-value">
             PKR {formatNumber(es95, 0)}
@@ -266,21 +266,21 @@ export default function FinancialPage() {
         <div className="model-card">
           <h3>1. Baseline Shipment Value</h3>
           <p>Quantity multiplied by the sampled historical market price.</p>
-          <div className="model-number">V₀ = Quantity × Price</div>
+          <div className="model-number">Vâ‚€ = Quantity Ã— Price</div>
         </div>
 
         <div className="model-card">
           <h3>2. Estimated Financial Loss</h3>
           <p>Quality loss is converted into a proportional value-loss proxy.</p>
           <div className="model-number">
-            L = V₀ × Quality Loss / 100
+            L = Vâ‚€ Ã— Quality Loss / 100
           </div>
         </div>
 
         <div className="model-card">
           <h3>3. Remaining Shipment Value</h3>
           <p>Estimated loss is subtracted from baseline shipment value.</p>
-          <div className="model-number">Vᵣ = V₀ − L</div>
+          <div className="model-number">Váµ£ = Vâ‚€ âˆ’ L</div>
         </div>
       </div>
 
@@ -297,3 +297,4 @@ export default function FinancialPage() {
     </div>
   )
 }
+

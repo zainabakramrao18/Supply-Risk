@@ -1,7 +1,7 @@
-
+﻿
 import { useEffect, useState } from 'react'
 
-const API_URL = 'http://127.0.0.1:8000/api/data-info'
+const API_URL = '/api/data-info'
 
 function formatLabel(value) {
   return value
@@ -158,3 +158,4 @@ function DataInsightsPage() {
 }
 
 export default DataInsightsPage
+

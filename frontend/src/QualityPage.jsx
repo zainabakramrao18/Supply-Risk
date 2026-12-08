@@ -1,12 +1,12 @@
-
+﻿
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Plot from 'react-plotly.js'
 
-const API_URL = 'http://127.0.0.1:8000/api/dashboard-data'
+const API_URL = '/api/dashboard-data'
 
 function formatNumber(value, decimals = 2) {
-  if (value === undefined || value === null) return '—'
+  if (value === undefined || value === null) return 'â€”'
   return Number(value).toFixed(decimals)
 }
 
@@ -216,7 +216,7 @@ export default function QualityPage() {
             Product quality decreases exponentially according to its
             cumulative deterioration rate.
           </p>
-          <div className="model-number">Q(t) = Q₀ exp(−∫ k(Tₛ) ds)</div>
+          <div className="model-number">Q(t) = Qâ‚€ exp(âˆ’âˆ« k(Tâ‚›) ds)</div>
         </div>
 
         <div className="model-card">
@@ -225,7 +225,7 @@ export default function QualityPage() {
             The deterioration rate changes with temperature through the
             Q10 relationship.
           </p>
-          <div className="model-number">k(T) = k₀ Q10^((T − Tref)/10)</div>
+          <div className="model-number">k(T) = kâ‚€ Q10^((T âˆ’ Tref)/10)</div>
         </div>
 
         <div className="model-card">
@@ -234,7 +234,7 @@ export default function QualityPage() {
             The quality loss is calculated relative to the initial
             quality index.
           </p>
-          <div className="model-number">Loss = 100 − Q(t)</div>
+          <div className="model-number">Loss = 100 âˆ’ Q(t)</div>
         </div>
       </div>
 
@@ -258,7 +258,7 @@ export default function QualityPage() {
           <h3>Reference Temperature</h3>
           <div className="metric-value">
             20
-            <small>°C</small>
+            <small>Â°C</small>
           </div>
         </div>
 
@@ -266,7 +266,7 @@ export default function QualityPage() {
           <h3>Q10 Temperature Factor</h3>
           <div className="metric-value">
             2.0
-            <small>×</small>
+            <small>Ã—</small>
           </div>
         </div>
       </div>
@@ -283,3 +283,4 @@ export default function QualityPage() {
     </div>
   )
 }
+

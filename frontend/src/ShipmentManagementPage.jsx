@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from 'react'
 import './ShipmentManagementPage.css'
 
@@ -19,7 +19,7 @@ function ShipmentManagementPage() {
   })
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/commodities')
+    fetch('/api/commodities')
       .then(response => {
         if (!response.ok) throw new Error('Could not load commodities')
         return response.json()
@@ -129,3 +129,4 @@ function ShipmentManagementPage() {
 }
 
 export default ShipmentManagementPage
+

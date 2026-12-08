@@ -1,8 +1,8 @@
-
+﻿
 import { useEffect, useState } from 'react'
 import './SimulationPage.css'
 
-const API_BASE = 'http://127.0.0.1:8000/api'
+const API_BASE = '/api'
 const MEAN_DELAY = 1.5
 
 function getDefaultUnit(commodity) {
@@ -335,7 +335,7 @@ export default function SimulationPage() {
       title: 'Average Temperature',
       description: 'Historical average or your own scenario value',
       value: temperature,
-      unit: '°C',
+      unit: 'Â°C',
       min: 0,
       max: 45,
       step: 0.1,
@@ -447,7 +447,7 @@ export default function SimulationPage() {
               <>
                 <div className="weather-summary-heading">
                   <h4>
-                    Daily Summary —{' '}
+                    Daily Summary â€”{' '}
                     {loadedWeatherCity.charAt(0).toUpperCase() +
                       loadedWeatherCity.slice(1)}
                   </h4>
@@ -458,21 +458,21 @@ export default function SimulationPage() {
                   <div className="weather-stat">
                     <span>Average temperature</span>
                     <strong>
-                      {weatherSummary.average_temperature_c.toFixed(1)} °C
+                      {weatherSummary.average_temperature_c.toFixed(1)} Â°C
                     </strong>
                   </div>
 
                   <div className="weather-stat">
                     <span>Minimum temperature</span>
                     <strong>
-                      {weatherSummary.minimum_temperature_c.toFixed(1)} °C
+                      {weatherSummary.minimum_temperature_c.toFixed(1)} Â°C
                     </strong>
                   </div>
 
                   <div className="weather-stat">
                     <span>Maximum temperature</span>
                     <strong>
-                      {weatherSummary.maximum_temperature_c.toFixed(1)} °C
+                      {weatherSummary.maximum_temperature_c.toFixed(1)} Â°C
                     </strong>
                   </div>
 
@@ -524,7 +524,7 @@ export default function SimulationPage() {
                         {hourlyWeather.map((record, index) => (
                           <tr key={`${record.time}-${index}`}>
                             <td>{record.time.slice(11, 16)}</td>
-                            <td>{record.temperature_2m} °C</td>
+                            <td>{record.temperature_2m} Â°C</td>
                             <td>{record.relative_humidity_2m}%</td>
                             <td>{record.precipitation} mm</td>
                             <td>{record.wind_speed_10m} km/h</td>
@@ -665,7 +665,7 @@ export default function SimulationPage() {
               </div>
               <div className="scenario-item">
                 <span>Route</span>
-                <strong>Multan → Lahore</strong>
+                <strong>Multan â†’ Lahore</strong>
               </div>
               <div className="scenario-item">
                 <span>Shipment quantity</span>
@@ -673,13 +673,13 @@ export default function SimulationPage() {
               </div>
               <div className="scenario-item">
                 <span>Temperature</span>
-                <strong>{temperature.toFixed(1)} °C</strong>
+                <strong>{temperature.toFixed(1)} Â°C</strong>
               </div>
               <div className="scenario-item">
                 <span>Weather data</span>
                 <strong>
                   {weatherSummary
-                    ? `${loadedWeatherCity} · ${loadedWeatherDate}`
+                    ? `${loadedWeatherCity} Â· ${loadedWeatherDate}`
                     : 'Manual input'}
                 </strong>
               </div>
@@ -878,7 +878,7 @@ export default function SimulationPage() {
                     -hour shipment.
                   </p>
                   <p>
-                    Weather: {qualityRisk.weather_conditions.average_temperature_c} °C
+                    Weather: {qualityRisk.weather_conditions.average_temperature_c} Â°C
                     average temperature,{' '}
                     {qualityRisk.weather_conditions.average_humidity_percent}%
                     average humidity and{' '}
@@ -905,3 +905,4 @@ export default function SimulationPage() {
     </div>
   )
 }
+

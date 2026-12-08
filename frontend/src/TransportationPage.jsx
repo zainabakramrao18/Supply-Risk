@@ -1,12 +1,12 @@
-
+﻿
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Plot from 'react-plotly.js'
 
-const API_URL = 'http://127.0.0.1:8000/api/transportation-data'
+const API_URL = '/api/transportation-data'
 
 function formatNumber(value, decimals = 2) {
-  if (value === undefined || value === null) return '—'
+  if (value === undefined || value === null) return 'â€”'
   return Number(value).toFixed(decimals)
 }
 
@@ -195,7 +195,7 @@ export default function TransportationPage() {
             The number of disruptions during the base journey follows a
             Poisson distribution:
           </p>
-          <div className="model-number">N(T₀) ~ Poisson(λT₀)</div>
+          <div className="model-number">N(Tâ‚€) ~ Poisson(Î»Tâ‚€)</div>
         </div>
 
         <div className="model-card">
@@ -204,7 +204,7 @@ export default function TransportationPage() {
             Each disruption introduces an independent exponentially
             distributed delay:
           </p>
-          <div className="model-number">Dᵢ ~ Exponential(1.5 hours)</div>
+          <div className="model-number">Dáµ¢ ~ Exponential(1.5 hours)</div>
         </div>
 
         <div className="model-card">
@@ -213,7 +213,7 @@ export default function TransportationPage() {
             Total journey time equals the base travel time plus all
             disruption delays:
           </p>
-          <div className="model-number">T = T₀ + Σ Dᵢ</div>
+          <div className="model-number">T = Tâ‚€ + Î£ Dáµ¢</div>
         </div>
       </div>
 
@@ -233,7 +233,7 @@ export default function TransportationPage() {
           </div>
         </div>
         <div className="model-card">
-          <h3>Disruption Rate (λ)</h3>
+          <h3>Disruption Rate (Î»)</h3>
           <div className="metric-value">
             {data.assumptions.disruption_rate_per_hour}
             <small>/hour</small>
@@ -259,3 +259,4 @@ export default function TransportationPage() {
     </div>
   )
 }
+

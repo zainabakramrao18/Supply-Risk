@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import RiskCharts from './RiskCharts'
@@ -10,20 +10,20 @@ import DataInsightsPage from './DataInsightsPage'
 import ShipmentManagementPage from './ShipmentManagementPage'
 import './App.css'
 
-const API_URL = 'http://127.0.0.1:8000/api/dashboard-data'
+const API_URL = '/api/dashboard-data'
 
 const navigation = [
-  { name: 'Dashboard', icon: '▦' },
-  { name: 'Transportation Risk', icon: '↗' },
-  { name: 'Quality Risk', icon: '◈' },
-  { name: 'Financial Risk', icon: '৳' },
-  { name: 'Simulation Lab', icon: '⌘' },
-  { name: 'Data Insights', icon: '▤' },
-  { name: 'Shipment Management', icon: '🚚' },
+  { name: 'Dashboard', icon: 'â–¦' },
+  { name: 'Transportation Risk', icon: 'â†—' },
+  { name: 'Quality Risk', icon: 'â—ˆ' },
+  { name: 'Financial Risk', icon: 'à§³' },
+  { name: 'Simulation Lab', icon: 'âŒ˜' },
+  { name: 'Data Insights', icon: 'â–¤' },
+  { name: 'Shipment Management', icon: 'ðŸšš' },
 ]
 
 function formatNumber(value, decimals = 2) {
-  if (value === undefined || value === null) return '—'
+  if (value === undefined || value === null) return 'â€”'
 
   return Number(value).toLocaleString('en-US', {
     minimumFractionDigits: decimals,
@@ -73,28 +73,28 @@ function App() {
           value: formatNumber(dashboardData.metrics.average_travel_time),
           unit: 'hours',
           note: 'Across simulated shipments',
-          icon: '↗',
+          icon: 'â†—',
         },
         {
           label: 'Remaining Quality',
           value: formatNumber(dashboardData.metrics.average_remaining_quality),
           unit: '%',
           note: 'Average quality retention',
-          icon: '◈',
+          icon: 'â—ˆ',
         },
         {
           label: '95% Value at Risk',
           value: formatNumber(dashboardData.metrics.value_at_risk_95, 0),
           unit: 'PKR',
           note: 'Estimated shipment loss',
-          icon: '৳',
+          icon: 'à§³',
         },
         {
           label: 'Expected Shortfall',
           value: formatNumber(dashboardData.metrics.expected_shortfall_95, 0),
           unit: 'PKR',
           note: 'Average loss beyond 95% VaR',
-          icon: '⌁',
+          icon: 'âŒ',
         },
       ]
     : []
@@ -166,8 +166,8 @@ function App() {
 
             <div className="route-card">
               <span>SHIPMENT ROUTE</span>
-              <strong>Multan <span>→</span> Lahore</strong>
-              <small>Pakistan · Agricultural transportation</small>
+              <strong>Multan <span>â†’</span> Lahore</strong>
+              <small>Pakistan Â· Agricultural transportation</small>
             </div>
           </motion.div>
 
@@ -307,3 +307,4 @@ function App() {
 }
 
 export default App
+

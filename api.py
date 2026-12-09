@@ -779,3 +779,205 @@ def quality_risk_assessment(
             status_code=500,
             detail=str(error)
         )
+
+
+# =========================================
+# 15. ROUTE, VEHICLE AND PACKAGING DATA (READ-ONLY)
+# =========================================
+
+ROUTE_FILE = DATA_DIR / "route_data.csv"
+VEHICLE_FILE = DATA_DIR / "vehicle_data.csv"
+PACKAGING_FILE = DATA_DIR / "packaging_data.csv"
+PRICE_FILE = DATA_DIR / "monthly_market_prices.csv"
+
+
+def read_table(path):
+    """
+    Read a processed CSV file and return JSON-safe records.
+    Empty cells are returned as null so the frontend can show
+    'data required' instead of inventing values.
+    """
+
+    if not path.exists():
+        raise FileNotFoundError(f"Missing dataset: {path}")
+
+    table = pd.read_csv(path)
+
+    return table.astype(object).where(pd.notna(table), None)
+
+
+def table_response(path, key):
+
+    try:
+        table = read_table(path)
+
+        return {
+            "status": "success",
+            key: table.to_dict(orient="records"),
+        }
+
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error))
+
+    except Exception as error:
+        raise HTTPException(status_code=500, detail=str(error))
+
+
+@app.get("/api/route-data")
+def get_route_data():
+    return table_response(ROUTE_FILE, "routes")
+
+
+@app.get("/api/vehicle-data")
+def get_vehicle_data():
+    return table_response(VEHICLE_FILE, "vehicles")
+
+
+@app.get("/api/packaging-data")
+def get_packaging_data():
+    return table_response(PACKAGING_FILE, "packaging")
+
+
+# =========================================
+# 16. HISTORICAL MARKET PRICES
+# =========================================
+
+@app.get("/api/prices")
+def get_prices():
+    """
+    Historical monthly market-price summary per commodity and
+    market, plus the monthly series for trend charts.
+    """
+
+    try:
+        prices = read_table(PRICE_FILE)
+
+        prices["average_price"] = pd.to_numeric(
+            prices["average_price"], errors="coerce"
+        )
+
+        prices = prices.dropna(subset=["average_price"])
+
+        summary = []
+
+        for (commodity, market, unit), group in prices.groupby(
+            ["commodity", "market", "unit"]
+        ):
+            summary.append({
+                "commodity": commodity,
+                "market": market,
+                "unit": unit,
+                "mean_price": float(group["average_price"].mean()),
+                "min_price": float(group["average_price"].min()),
+                "max_price": float(group["average_price"].max()),
+                "months": int(len(group)),
+                "first_month": str(group["month"].min()),
+                "last_month": str(group["month"].max()),
+            })
+
+        series = prices[
+            ["month", "market", "commodity", "average_price"]
+        ].to_dict(orient="records")
+
+        return {
+            "status": "success",
+            "summary": summary,
+            "series": series,
+        }
+
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error))
+
+    except Exception as error:
+        raise HTTPException(status_code=500, detail=str(error))
+
+
+# =========================================
+# 17. DATASET SUMMARY AND DATA-QUALITY INDICATORS
+# =========================================
+
+@app.get("/api/dataset-summary")
+def dataset_summary():
+    """
+    Record counts, completeness and coverage for each dataset.
+    Used by the Data Insights page.
+    """
+
+    try:
+        datasets = {
+            "Integrated simulation results": INTEGRATED_FILE,
+            "Financial risk results": FINANCIAL_FILE,
+            "Commodity profiles": COMMODITY_FILE,
+            "Weather (validated)": WEATHER_FILE,
+            "Monthly market prices": PRICE_FILE,
+            "Route data": ROUTE_FILE,
+            "Vehicle data": VEHICLE_FILE,
+            "Packaging data": PACKAGING_FILE,
+        }
+
+        result = []
+
+        for name, path in datasets.items():
+
+            if not path.exists():
+                result.append({
+                    "name": name,
+                    "available": False,
+                })
+                continue
+
+            table = pd.read_csv(path)
+
+            cells = table.size
+            missing = int(table.isna().sum().sum())
+
+            columns = []
+
+            for column in table.columns:
+                columns.append({
+                    "name": column,
+                    "missing": int(table[column].isna().sum()),
+                })
+
+            result.append({
+                "name": name,
+                "available": True,
+                "rows": int(len(table)),
+                "columns": int(len(table.columns)),
+                "missing_cells": missing,
+                "completeness_percent": (
+                    round(100 * (1 - missing / cells), 2)
+                    if cells else 0.0
+                ),
+                "column_detail": columns,
+            })
+
+        # Monthly weather averages by city.
+        weather = load_weather_data()
+
+        weather["month"] = weather["time"].dt.strftime("%Y-%m")
+
+        monthly = (
+            weather.groupby(["city", "month"])
+            .agg(
+                temperature=("temperature_2m", "mean"),
+                humidity=("relative_humidity_2m", "mean"),
+                precipitation=("precipitation", "sum"),
+            )
+            .reset_index()
+        )
+
+        return {
+            "status": "success",
+            "datasets": result,
+            "weather_monthly": monthly.round(2).to_dict(
+                orient="records"
+            ),
+            "weather_range": {
+                "start": str(weather["time"].min()),
+                "end": str(weather["time"].max()),
+            },
+        }
+
+    except Exception as error:
+        raise HTTPException(status_code=500, detail=str(error))
